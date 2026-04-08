@@ -1,0 +1,14 @@
+CREATE DATABASE IF NOT EXISTS student_db;
+
+\c student_db;
+
+CREATE TABLE IF NOT EXISTS students (
+  id SERIAL PRIMARY KEY,
+  first_name VARCHAR(100) NOT NULL,
+  last_name VARCHAR(100) NOT NULL,
+  email VARCHAR(255) UNIQUE NOT NULL,
+  phone VARCHAR(50) NOT NULL,
+  course VARCHAR(150) NOT NULL,
+  date_of_birth DATE NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
